@@ -1,13 +1,106 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">"
-        <title>Pipe Nightmare</title>
-    </head>
-    <body>
-        <canvas id="game-canvas" width="1000" height="600"></canvas>
-        <script src="dist/app.js"></script>
-    </body>
-</html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309111e'/%3E%3Cpath d='M14 48V24a10 10 0 0 1 10-10h26' fill='none' stroke='%2333ccff' stroke-width='10' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <title>Pipe Nightmare</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="viewport" aria-label="Pipe Nightmare 3D Game Board"></div>
 
+      <header class="hud-top">
+        <div class="hud-brand hud-card">
+          <div class="brand-dot" aria-hidden="true"></div>
+          <div class="brand-text">
+            <h1>Pipe Nightmare</h1>
+            <span id="hud-level" class="level-badge">Level 1</span>
+          </div>
+        </div>
+
+        <div class="hud-stats hud-card">
+          <div class="stat-item">
+            <span class="stat-label">Score</span>
+            <span id="hud-score" class="stat-value">0</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-label">Connected</span>
+            <span id="hud-pipes" class="stat-value">0 / 10</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-label">Flow Speed</span>
+            <span id="hud-speed" class="stat-value">2.0s</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-label">Best</span>
+            <span id="hud-best" class="stat-value">0</span>
+          </div>
+        </div>
+
+        <div class="hud-actions hud-card">
+          <button id="btn-flush" class="btn btn-accent" type="button" title="Boost water flow 4x (Space)">
+            Flush 4×
+          </button>
+          <button id="btn-view" class="btn" type="button" title="Toggle 2.5D / Top-Down camera (V)">
+            View: 2.5D
+          </button>
+          <button id="btn-pause" class="btn" type="button" title="Pause / Resume (P)">
+            Pause
+          </button>
+          <button id="btn-restart" class="btn" type="button" title="New Game (R)">
+            Restart
+          </button>
+          <button id="btn-help" class="btn btn-icon" type="button" title="How to Play">
+            ?
+          </button>
+        </div>
+      </header>
+
+      <footer class="hud-bottom">
+        <div class="hud-hint hud-card">
+          <span><strong>Left-click</strong> Rotate CW</span>
+          <span class="dot">•</span>
+          <span><strong>Right-click</strong> Rotate CCW</span>
+          <span class="dot">•</span>
+          <span><strong>Space</strong> Flush 4×</span>
+          <span class="dot">•</span>
+          <span><strong>V</strong> Camera</span>
+          <span class="dot">•</span>
+          <span><strong>P</strong> Pause</span>
+          <span class="dot">•</span>
+          <span><strong>R</strong> Restart</span>
+        </div>
+      </footer>
+
+      <div id="overlay-backdrop" class="overlay-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="modal-card">
+          <div id="modal-badge" class="modal-badge">STATUS</div>
+          <h2 id="modal-title">Game Over</h2>
+          <p id="modal-subtitle" class="modal-subtitle"></p>
+
+          <div id="modal-stats" class="modal-stats"></div>
+
+          <div id="modal-help-body" class="modal-help-body hidden">
+            <ul>
+              <li>Water enters from the brass intake valve at the <strong>top-right corner</strong> and flows continuously from pipe to pipe.</li>
+              <li><strong>Click</strong> any dry pipe to rotate it 90° clockwise (or <strong>right-click</strong> counter-clockwise). Once water enters a pipe, it locks!</li>
+              <li>Connect enough pipes to reach the level target, or hit <strong>Flush 4×</strong> (Space) to rush the flow for bonus points.</li>
+            </ul>
+          </div>
+
+          <div id="modal-buttons" class="modal-buttons"></div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

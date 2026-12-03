@@ -1,20 +1,17 @@
 {
-  "name": "pipes",
-  "version": "1.0.0",
-  "description": "A puzzle game of connecting pipes. ",
+  "name": "pipe-nightmare",
+  "version": "2.0.0",
+  "description": "A 3D puzzle game of connecting pipes built with Three.js and Vite.",
+  "type": "module",
   "scripts": {
-    "build": "webpack --config webpack.config.prod.js -p",
-    "dev": "webpack-dev-server --config webpack.config.dev.js --inline",
-    "lint": "./node_modules/.bin/eslint js"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
   },
   "devDependencies": {
-    "babel-core": "^6.24.1",
-    "babel-loader": "^7.0.0",
-    "babel-preset-es2015": "^6.24.1",
-    "eslint": "^3.19.0",
-    "eslint-config-airbnb-base": "^11.1.3",
-    "eslint-plugin-import": "^2.2.0",
-    "webpack": "^2.4.1",
-    "webpack-dev-server": "^2.4.5"
+    "vite": "^8.4.1"
   }
 }
