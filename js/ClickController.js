@@ -1,3 +1,5 @@
+import { CELL_SIZE } from './constants/settings';
+
 class ClickController {
     constructor(canvas, pipes) {
         this.canvas = canvas;
@@ -7,10 +9,14 @@ class ClickController {
     }
 
     handleClick(evt) {
-        const col = Math.floor((evt.pageX - this.canvas.offsetLeft) / 50);
-        const row = Math.floor((evt.pageY - this.canvas.offsetTop) / 50);
+        const rect = this.canvas.getBoundingClientRect();
+        const col  = Math.floor((evt.clientX - rect.left) / CELL_SIZE);
+        const row  = Math.floor((evt.clientY - rect.top) / CELL_SIZE);
+        const pipe = this.pipes.at(col, row);
 
-        this.pipes.at(col, row).rotate();
+        if (pipe) {
+            pipe.rotate();
+        }
     }
 }
 
