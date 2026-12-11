@@ -2,6 +2,8 @@
 
 A browser-based puzzle game of connecting pipes built with HTML5 Canvas, ES6 (Babel), and Webpack.
 
+![Pipe Nightmare gameplay](docs/screenshot.png)
+
 ## How to Run
 
 1. Install dependencies:
