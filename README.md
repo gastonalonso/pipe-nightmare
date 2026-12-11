@@ -25,8 +25,3 @@ To create a production bundle in `dist/app.js`:
 ```bash
 npm run build
 ```
-
-
-Feature List:
-
-
